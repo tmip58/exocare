@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/industry-30e079ba-4c1b-4928-a282-6739f8b8ded0/styles.css">
+<script src="_ds/industry-30e079ba-4c1b-4928-a282-6739f8b8ded0/_ds_bundle.js"></script>
+<style>
+:root{
+  --color-bg:#F4F1EA; --color-surface:#EDE8DE; --color-text:#23241F;
+  --color-accent:#8A9A86; --color-accent-2:#8A9A86;
+  --color-divider:rgba(35,36,31,.18);
+  --color-accent-100:#F2F4F0; --color-accent-200:#E3E8DF; --color-accent-300:#CDD6C8;
+  --color-accent-400:#B3C0AD; --color-accent-500:#8A9A86; --color-accent-600:#74846F;
+  --color-accent-700:#5C6A58; --color-accent-800:#434E40; --color-accent-900:#2E362C;
+  --ink:#23241F; --mute:#6E6B60; --paper:#FBFAF6; --cream:#F4F1EA;
+  --ln:rgba(35,36,31,.18); --ln2:rgba(35,36,31,.40); --clay:#A9705B;
+}
+body{background:#F4F1EA;color:#23241F;-webkit-font-smoothing:antialiased}
+a{color:#5C6A58} a:hover{color:#23241F}
+::selection{background:#CDD6C8}
+</style>
+</helmet>
+
+<section style="padding:var(--page-padding);display:flex;flex-direction:column;gap:44px;font-family:var(--font-body)">
+
+  <header style="display:flex;flex-direction:column;gap:14px;max-width:1000px">
+    <div style="display:flex;align-items:baseline;gap:18px">
+      <span style="font-family:var(--font-heading);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#74846F">Turn 1 · Figure variations</span>
+      <span style="height:1px;flex:1;background:var(--ln)"></span>
+    </div>
+    <h1 style="margin:0;font-size:46px;line-height:1.04;letter-spacing:-.02em;max-width:22ch">ExoCare AI — diagram framework</h1>
+    <p style="margin:0;max-width:74ch;font-size:16.5px;line-height:1.6;color:#4A4A42;text-wrap:pretty">Three takes on <strong style="font-weight:600">Fig. 1, the conceptual flow mapping</strong> (Blueprint §7). Same notation, same content, three different structures. Pick one and I will build the remaining six figures on it. Hover any node to read its specification.</p>
+  </header>
+
+  <div style="display:flex;flex-direction:column;gap:16px;max-width:1180px">
+    <div style="display:flex;align-items:baseline;gap:14px">
+      <span style="font-family:var(--font-heading);font-size:13px;letter-spacing:.15em;text-transform:uppercase">Notation kit</span>
+      <span style="height:1px;flex:1;background:var(--ln)"></span>
+      <span style="font-size:12px;color:#6E6B60">Shared vocabulary — every figure draws from this set only</span>
+    </div>
+    <div class="blueprint" style="background:var(--paper);padding:var(--blueprint-padding);display:grid;grid-template-columns:var(--grid-cols-3);gap:0">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+      <div style="padding-right:28px;border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:var(--font-heading);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#6E6B60">Object types</span>
+        <div style="display:flex;flex-direction:column;gap:13px">
+          <div style="display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center">
+            <div style="border:1px dashed var(--ln2);padding:7px 9px;font-size:12px;color:#6E6B60;text-align:center">environment</div>
+            <span style="font-size:12.5px;line-height:1.4;color:#4A4A42">Unbounded input or actor. Dashed, unmarked.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center">
+            <div style="border:1px solid var(--ln2);background:#fff;padding:7px 9px;font-size:12px;text-align:center">process</div>
+            <span style="font-size:12.5px;line-height:1.4;color:#4A4A42">A system action. Hairline cell on the grid.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center">
+            <div style="border:1px solid var(--clay);border-left-width:3px;background:#fff;padding:7px 9px;font-size:12px;text-align:center;color:#8A4F38">guardrail</div>
+            <span style="font-size:12.5px;line-height:1.4;color:#4A4A42">A hard limit that trips a fallback. Clay edge.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center">
+            <div style="background:#8A9A86;color:#FBFAF6;padding:7px 9px;font-size:12px;text-align:center;font-weight:600">human gate</div>
+            <span style="font-size:12.5px;line-height:1.4;color:#4A4A42">The one solid object: where a licensed human decides.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center">
+            <div style="border:1px solid var(--ln2);background:#E3E8DF;padding:7px 9px;font-size:12px;text-align:center">terminal</div>
+            <span style="font-size:12.5px;line-height:1.4;color:#4A4A42">A destination system outside the platform.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:0 28px;border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:var(--font-heading);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#6E6B60">Connectors</span>
+        <div style="display:flex;flex-direction:column;gap:17px">
+          <div style="display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center">
+            <svg width="118" height="10" viewBox="0 0 118 10" fill="none"><path d="M0 5h108" stroke="#23241F" stroke-width="1.2"/><path d="M104 1.5 111 5l-7 3.5" stroke="#23241F" stroke-width="1.2" fill="none"/></svg>
+            <span style="font-size:12.5px;line-height:1.4;color:#4A4A42">Primary data flow.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center">
+            <svg width="118" height="10" viewBox="0 0 118 10" fill="none"><path d="M0 5h108" stroke="#A9705B" stroke-width="1.2" stroke-dasharray="5 4"/><path d="M104 1.5 111 5l-7 3.5" stroke="#A9705B" stroke-width="1.2" fill="none"/></svg>
+            <span style="font-size:12.5px;line-height:1.4;color:#4A4A42">Fallback path — taken only when a guardrail trips.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center">
+            <svg width="118" height="10" viewBox="0 0 118 10" fill="none"><path d="M0 5h60" stroke="#74846F" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M74 5h34" stroke="#74846F" stroke-width="1.2"/><path d="M66 1.5 61 5l5 3.5" stroke="#74846F" stroke-width="1.2" fill="none"/></svg>
+            <span style="font-size:12.5px;line-height:1.4;color:#4A4A42">External pressure vector, pushing on the pipeline.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center">
+            <svg width="118" height="16" viewBox="0 0 118 16" fill="none"><path d="M0 8h108" stroke="#23241F" stroke-width="1" stroke-dasharray="1 4"/><path d="M54 0v16" stroke="#23241F" stroke-width="1"/></svg>
+            <span style="font-size:12.5px;line-height:1.4;color:#4A4A42">A boundary. Nothing crosses it unchanged.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding-left:28px;display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:var(--font-heading);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#6E6B60">Rules</span>
+        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px;font-size:12.5px;line-height:1.5;color:#4A4A42">
+          <li>One accent. Sage carries system state; clay is reserved for a tripped limit and appears nowhere else.</li>
+          <li>Labels are condensed inside the node; the exact blueprint term sits in the caption or on hover.</li>
+          <li>Sequence reads one direction only, and the direction never changes mid-figure.</li>
+          <li>Equal cells, one gap value, everything on the grid. No fill without a reason.</li>
+          <li>Every figure is numbered and cross-referenced to its blueprint section.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:52px;align-items:flex-start">
+
+    <div id="1a" style="flex:none;display:flex;flex-direction:column;gap:18px;width:860px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.1em;background:#23241F;color:#FBFAF6;padding:4px 9px">1a</span>
+        <h3 style="margin:0;font-size:24px">The spine</h3>
+        <span style="height:1px;flex:1;background:var(--ln)"></span>
+      </div>
+      <p style="margin:0;font-size:14px;line-height:1.55;color:#4A4A42;max-width:64ch">A single vertical descent, phases as numbered bands. Pressure vectors enter from the margins at the phase they act on. Closest to the blueprint's own structure; reads as a specification, not a pitch.</p>
+
+      <div class="blueprint" style="background:var(--paper);padding:var(--blueprint-padding-lg)">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div style="display:grid;grid-template-columns:1fr;gap:0">
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;align-items:center;padding-bottom:18px">
+            <div></div><div></div>
+            <div style="border:1px dashed var(--ln2);padding:11px 14px;text-align:center;position:relative;transition:background .18s" style-hover="--rv:1;background:#F2F4F0;z-index:6">
+              <div style="font-family:var(--font-heading);font-size:16px;letter-spacing:.03em;text-transform:uppercase;color:#4A4A42">Environmental chaos</div>
+              <div style="font-size:12px;color:#6E6B60;margin-top:2px">Unstructured clinical reality</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;text-align:left;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Bedside behavioural flashpoints. High-entropy, unrecorded, and the only true ground state the system ever observes.</div>
+            </div>
+            <div></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;justify-items:center"><div></div><div></div>
+            <svg width="14" height="26" viewBox="0 0 14 26" fill="none"><path d="M7 0v18" stroke="#23241F" stroke-width="1.2"/><path d="M3 14l4 5 4-5" stroke="#23241F" stroke-width="1.2" fill="none"/></svg><div></div></div>
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;align-items:start">
+            <div></div>
+            <div style="font-family:var(--font-heading);font-size:15px;color:#8A9A86;letter-spacing:.06em;padding-top:14px">01</div>
+            <div style="border:1px solid var(--ln);background:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+              <div style="font-family:var(--font-heading);font-size:16.5px;letter-spacing:.08em;text-transform:uppercase">Ingestion &amp; biological interface</div>
+              <div style="position:relative;border:1px solid var(--ln2);padding:11px 13px" style-hover="--rv:1;z-index:6">
+                <div style="font-size:14.5px;font-weight:500">Clinician dictation</div>
+                <div style="font-size:12px;color:#6E6B60">Raw voice input · unstructured ground truth</div>
+                <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Systemic constraint: clinician burnout and limited bandwidth. Operational cost: the metabolic relational tax — a 35% charting burden on every shift.</div>
+              </div>
+            </div>
+            <div></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;justify-items:center"><div></div><div></div>
+            <svg width="14" height="26" viewBox="0 0 14 26" fill="none"><path d="M7 0v18" stroke="#23241F" stroke-width="1.2"/><path d="M3 14l4 5 4-5" stroke="#23241F" stroke-width="1.2" fill="none"/></svg><div></div></div>
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;align-items:start">
+            <div style="display:flex;align-items:center;gap:0;padding-right:0;padding-top:14px">
+              <div style="border:1px dashed #74846F;padding:8px 10px;flex:1">
+                <div style="font-family:var(--font-heading);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#74846F">Top-down vector</div>
+                <div style="font-size:12px;line-height:1.35;color:#4A4A42">Regulatory pressure — RHRA, privacy law</div>
+              </div>
+              <svg width="30" height="10" viewBox="0 0 30 10" fill="none" style="flex:none"><path d="M0 5h20" stroke="#74846F" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M22 5h8" stroke="#74846F" stroke-width="1.2"/><path d="M25 1.5 29.5 5 25 8.5" stroke="#74846F" stroke-width="1.2" fill="none"/></svg>
+            </div>
+            <div style="font-family:var(--font-heading);font-size:15px;color:#8A9A86;letter-spacing:.06em;padding-top:14px;padding-left:0">02</div>
+            <div style="border:1px solid var(--ln);background:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:baseline;gap:10px">
+                <div style="font-family:var(--font-heading);font-size:16.5px;letter-spacing:.08em;text-transform:uppercase">The edge boundary</div>
+                <div style="font-size:11.5px;color:#6E6B60;letter-spacing:.04em">zero-knowledge infrastructure</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div style="position:relative;border:1px solid var(--ln2);padding:11px 13px" style-hover="--rv:1;z-index:6">
+                  <div style="font-size:14.5px;font-weight:500">NER tokenization gateway</div>
+                  <div style="font-size:12px;color:#6E6B60">Deterministic PHI scrub</div>
+                  <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Deterministic Gateway &amp; NER Tokenization. On-premises. Every protected identifier is replaced with a token before any external routing occurs — 0% PHI leakage by construction, not by policy.</div>
+                </div>
+                <div style="position:relative;border:1px solid var(--clay);border-left-width:3px;padding:11px 13px" style-hover="--rv:1;z-index:6">
+                  <div style="font-size:14.5px;font-weight:500;color:#8A4F38">4-second circuit breaker</div>
+                  <div style="font-size:12px;color:#6E6B60">Trips to local transcription</div>
+                  <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">4-Second Latency Circuit Breaker. On breach, RAG synthesis is bypassed and the raw stream is redirected to the native local transcription engine. Point-of-care workflow never paralyses.</div>
+                </div>
+              </div>
+            </div>
+            <div></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;justify-items:center"><div></div><div></div>
+            <svg width="14" height="26" viewBox="0 0 14 26" fill="none"><path d="M7 0v18" stroke="#23241F" stroke-width="1.2"/><path d="M3 14l4 5 4-5" stroke="#23241F" stroke-width="1.2" fill="none"/></svg><div></div></div>
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;align-items:start">
+            <div></div>
+            <div style="font-family:var(--font-heading);font-size:15px;color:#8A9A86;letter-spacing:.06em;padding-top:14px">03</div>
+            <div style="border:1px solid var(--ln);background:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:baseline;gap:10px">
+                <div style="font-family:var(--font-heading);font-size:16.5px;letter-spacing:.08em;text-transform:uppercase">The RAG cognitive engine</div>
+                <div style="font-size:11.5px;color:#6E6B60;letter-spacing:.04em">contextual synthesis</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div style="position:relative;border:1px solid var(--ln2);padding:11px 13px" style-hover="--rv:1;z-index:6">
+                  <div style="font-size:14.5px;font-weight:500">72-hour signature retrieval</div>
+                  <div style="font-size:12px;color:#6E6B60">Local behavioural baseline</div>
+                  <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">72-Hour Patient Signature Retrieval. Queries the local database for historical behavioural baselines and assembles the resident's Patient Signature against the current input.</div>
+                </div>
+                <div style="position:relative;border:1px solid var(--ln2);padding:11px 13px" style-hover="--rv:1;z-index:6">
+                  <div style="font-size:14.5px;font-weight:500">Metaprompt processing</div>
+                  <div style="font-size:12px;color:#6E6B60">Cloud LLM · scrubbed payload only</div>
+                  <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Cloud LLM Metaprompt Processing. The only step that leaves the premises, and it never sees an identifier.</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center">
+              <svg width="30" height="10" viewBox="0 0 30 10" fill="none" style="flex:none"><path d="M30 5H10" stroke="#74846F" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M8 5H0" stroke="#74846F" stroke-width="1.2"/><path d="M5 1.5 .5 5 5 8.5" stroke="#74846F" stroke-width="1.2" fill="none"/></svg>
+              <div style="border:1px dashed #74846F;padding:8px 10px;flex:1">
+                <div style="font-family:var(--font-heading);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#74846F">Lateral vector</div>
+                <div style="font-size:12px;line-height:1.35;color:#4A4A42">Algorithmic &amp; platform constraints — API limits</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;justify-items:center"><div></div><div></div>
+            <svg width="14" height="26" viewBox="0 0 14 26" fill="none"><path d="M7 0v18" stroke="#23241F" stroke-width="1.2"/><path d="M3 14l4 5 4-5" stroke="#23241F" stroke-width="1.2" fill="none"/></svg><div></div></div>
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;align-items:start">
+            <div style="display:flex;align-items:center;padding-top:14px">
+              <div style="border:1px dashed #74846F;padding:8px 10px;flex:1">
+                <div style="font-family:var(--font-heading);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#74846F">Bottom-up vector</div>
+                <div style="font-size:12px;line-height:1.35;color:#4A4A42">Biological capacity — workforce tolerance</div>
+              </div>
+              <svg width="30" height="10" viewBox="0 0 30 10" fill="none" style="flex:none"><path d="M0 5h20" stroke="#74846F" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M22 5h8" stroke="#74846F" stroke-width="1.2"/><path d="M25 1.5 29.5 5 25 8.5" stroke="#74846F" stroke-width="1.2" fill="none"/></svg>
+            </div>
+            <div style="font-family:var(--font-heading);font-size:15px;color:#8A9A86;letter-spacing:.06em;padding-top:14px">04</div>
+            <div style="border:1px solid var(--ln);background:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:baseline;gap:10px">
+                <div style="font-family:var(--font-heading);font-size:16.5px;letter-spacing:.08em;text-transform:uppercase">The suggest gate</div>
+                <div style="font-size:11.5px;color:#6E6B60;letter-spacing:.04em">human-in-the-loop verification</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch">
+                <div style="position:relative;border:1px solid var(--ln2);padding:11px 13px" style-hover="--rv:1;z-index:6">
+                  <div style="font-size:14.5px;font-weight:500">ELOA schema generation</div>
+                  <div style="font-size:12px;color:#6E6B60">Structured ARE draft</div>
+                  <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">ELOA Schema Generation. Output is mapped to Elder Living Open Architecture schemas so legacy records ingest it without dual-charting.</div>
+                </div>
+                <div class="blueprint" style="position:relative;background:#8A9A86;padding:11px 13px;border-color:#5C6A58" style-hover="--rv:1;z-index:6">
+                  <i class="corner tl" style="color:#5C6A58"></i><i class="corner tr" style="color:#5C6A58"></i><i class="corner bl" style="color:#5C6A58"></i><i class="corner br" style="color:#5C6A58"></i>
+                  <div style="font-size:14.5px;font-weight:600;color:#FBFAF6">Sign &amp; commit</div>
+                  <div style="font-size:12px;color:#EDF1EA">Mandatory · clinician authority</div>
+                  <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">The "Sign &amp; Commit" Protocol. Primary driver: protection of the individual professional nursing licence. Ingress telemetry: Validation Latency — the lead indicator of turnover.</div>
+                </div>
+              </div>
+            </div>
+            <div></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;justify-items:center"><div></div><div></div>
+            <svg width="14" height="26" viewBox="0 0 14 26" fill="none"><path d="M7 0v18" stroke="#23241F" stroke-width="1.2"/><path d="M3 14l4 5 4-5" stroke="#23241F" stroke-width="1.2" fill="none"/></svg><div></div></div>
+
+          <div style="display:grid;grid-template-columns:150px 30px 1fr 150px;gap:0;align-items:start">
+            <div></div>
+            <div style="font-family:var(--font-heading);font-size:15px;color:#8A9A86;letter-spacing:.06em;padding-top:14px">05</div>
+            <div style="border:1px solid var(--ln);background:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+              <div style="font-family:var(--font-heading);font-size:16.5px;letter-spacing:.08em;text-transform:uppercase">Enterprise integration &amp; systemic output</div>
+              <div style="display:grid;grid-template-columns:var(--grid-cols-3);gap:12px">
+                <div style="position:relative;border:1px solid var(--ln2);background:#E3E8DF;padding:11px 13px" style-hover="--rv:1;z-index:6">
+                  <div style="font-size:14.5px;font-weight:500">Legacy EHR</div>
+                  <div style="font-size:12px;color:#5C6A58">PointClickCare API</div>
+                  <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">The signed ARE note pushes into the legacy database. Telemetry: Legacy EHR Sync response time.</div>
+                </div>
+                <div style="position:relative;border:1px solid var(--ln2);background:#E3E8DF;padding:11px 13px" style-hover="--rv:1;z-index:6">
+                  <div style="font-size:14.5px;font-weight:500">Downstream vendors</div>
+                  <div style="font-size:12px;color:#5C6A58">CareRx pharmacy eMAR</div>
+                  <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Ingests finalised ARE records mapped to ELOA schemas to drive eMAR fulfilment, flagging anomalies against dispensing parameters.</div>
+                </div>
+                <div style="position:relative;border:1px solid var(--ln2);background:#E3E8DF;padding:11px 13px" style-hover="--rv:1;z-index:6">
+                  <div style="font-size:14.5px;font-weight:500">Regulatory auditors</div>
+                  <div style="font-size:12px;color:#5C6A58">RHRA dashboard</div>
+                  <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Compliance sandboxing telemetry: documentation fidelity audited against ELOA schema rigidity.</div>
+                </div>
+              </div>
+            </div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:16px;border-top:1px solid var(--ln);padding-top:12px">
+        <span style="font-family:var(--font-heading);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#5C6A58">Fig. 1a</span>
+        <p style="margin:0;font-size:12.5px;line-height:1.5;color:#4A4A42;max-width:78ch">Conceptual flow mapping — vertical spine. Blueprint §7. Exact terms, in order: Deterministic Gateway &amp; NER Tokenization · 4-Second Latency Circuit Breaker · 72-Hour Patient Signature Retrieval · Cloud LLM Metaprompt Processing · ELOA Schema Generation · "Sign &amp; Commit" Protocol.</p>
+      </div>
+    </div>
+
+    <div id="1b" style="flex:none;display:flex;flex-direction:column;gap:18px;width:1300px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.1em;background:#23241F;color:#FBFAF6;padding:4px 9px">1b</span>
+        <h3 style="margin:0;font-size:24px">The pipeline</h3>
+        <span style="height:1px;flex:1;background:var(--ln)"></span>
+      </div>
+      <p style="margin:0;font-size:14px;line-height:1.55;color:#4A4A42;max-width:64ch">Left to right, phases as equal lanes, with the three pressure vectors drawn as bands that squeeze the pipeline from above, beside and below. Best for a room — the eye follows one line and the constraints are visibly external.</p>
+
+      <div class="blueprint" style="background:var(--paper);padding:32px 34px;display:flex;flex-direction:column;gap:0">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+        <div style="border:1px dashed #74846F;padding:8px 14px;display:flex;align-items:center;gap:14px;margin-bottom:6px">
+          <span style="font-family:var(--font-heading);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#74846F">Top-down vector</span>
+          <span style="font-size:12.5px;color:#4A4A42">Regulatory pressure — RHRA, privacy law</span>
+          <span style="flex:1"></span>
+          <span style="font-size:11.5px;color:#6E6B60">acts on phase 02</span>
+        </div>
+        <div style="display:grid;grid-template-columns:var(--grid-cols-6);height:20px">
+          <div></div>
+          <div style="justify-self:center"><svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M6 0v10" stroke="#74846F" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M6 11v8" stroke="#74846F" stroke-width="1.2"/><path d="M2.5 15.5 6 19.5l3.5-4" stroke="#74846F" stroke-width="1.2" fill="none"/></svg></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:var(--grid-cols-6);gap:0;align-items:stretch">
+
+          <div style="display:flex;flex-direction:column;gap:10px;padding-right:18px">
+            <div style="font-family:var(--font-heading);font-size:14px;color:#8A9A86;letter-spacing:.06em">00</div>
+            <div style="font-family:var(--font-heading);font-size:14.5px;letter-spacing:.09em;text-transform:uppercase;line-height:1.15;min-height:2.3em">Environment</div>
+            <div style="position:relative;border:1px dashed var(--ln2);padding:12px 13px;flex:1" style-hover="--rv:1;z-index:6">
+              <div style="font-size:14.5px;font-weight:500">Environmental chaos</div>
+              <div style="font-size:12px;color:#6E6B60;margin-top:2px">Bedside behavioural flashpoints</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Unstructured clinical reality. High-entropy, unrecorded, and the only true ground state the system ever observes.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;padding:0 18px;border-left:1px solid var(--ln)">
+            <div style="font-family:var(--font-heading);font-size:14px;color:#8A9A86;letter-spacing:.06em">01</div>
+            <div style="font-family:var(--font-heading);font-size:14.5px;letter-spacing:.09em;text-transform:uppercase;line-height:1.15;min-height:2.3em">Ingestion &amp; biological interface</div>
+            <div style="position:relative;border:1px solid var(--ln2);background:#fff;padding:12px 13px;flex:1" style-hover="--rv:1;z-index:6">
+              <div style="font-size:14.5px;font-weight:500">Clinician dictation</div>
+              <div style="font-size:12px;color:#6E6B60;margin-top:2px">Raw voice · ground truth</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Systemic constraint: burnout and limited bandwidth. Operational cost: the metabolic relational tax — a 35% charting burden.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;padding:0 18px;border-left:1px solid var(--ln)">
+            <div style="font-family:var(--font-heading);font-size:14px;color:#8A9A86;letter-spacing:.06em">02</div>
+            <div style="font-family:var(--font-heading);font-size:14.5px;letter-spacing:.09em;text-transform:uppercase;line-height:1.15;min-height:2.3em">The edge boundary</div>
+            <div style="position:relative;border:1px solid var(--ln2);background:#fff;padding:12px 13px" style-hover="--rv:1;z-index:6">
+              <div style="font-size:14.5px;font-weight:500">NER tokenization gateway</div>
+              <div style="font-size:12px;color:#6E6B60;margin-top:2px">Deterministic PHI scrub</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Deterministic Gateway &amp; NER Tokenization, on premises. Identifiers are tokenized before any external routing — 0% PHI leakage by construction.</div>
+            </div>
+            <div style="position:relative;border:1px solid var(--clay);border-left-width:3px;background:#fff;padding:12px 13px" style-hover="--rv:1;z-index:6">
+              <div style="font-size:14.5px;font-weight:500;color:#8A4F38">4-second circuit breaker</div>
+              <div style="font-size:12px;color:#6E6B60;margin-top:2px">Guardrail</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">4-Second Latency Circuit Breaker. On breach, RAG synthesis is bypassed and the stream redirects to the native local transcription engine.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;padding:0 18px;border-left:1px solid var(--ln)">
+            <div style="font-family:var(--font-heading);font-size:14px;color:#8A9A86;letter-spacing:.06em">03</div>
+            <div style="font-family:var(--font-heading);font-size:14.5px;letter-spacing:.09em;text-transform:uppercase;line-height:1.15;min-height:2.3em">The RAG cognitive engine</div>
+            <div style="position:relative;border:1px solid var(--ln2);background:#fff;padding:12px 13px" style-hover="--rv:1;z-index:6">
+              <div style="font-size:14.5px;font-weight:500">72-hour signature retrieval</div>
+              <div style="font-size:12px;color:#6E6B60;margin-top:2px">Local baseline query</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">72-Hour Patient Signature Retrieval. Assembles the resident's behavioural baseline against the current input.</div>
+            </div>
+            <div style="position:relative;border:1px solid var(--ln2);background:#fff;padding:12px 13px" style-hover="--rv:1;z-index:6">
+              <div style="font-size:14.5px;font-weight:500">Metaprompt processing</div>
+              <div style="font-size:12px;color:#6E6B60;margin-top:2px">Cloud LLM · scrubbed only</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Cloud LLM Metaprompt Processing — the only step that leaves the premises, and it never sees an identifier.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;padding:0 18px;border-left:1px solid var(--ln)">
+            <div style="font-family:var(--font-heading);font-size:14px;color:#8A9A86;letter-spacing:.06em">04</div>
+            <div style="font-family:var(--font-heading);font-size:14.5px;letter-spacing:.09em;text-transform:uppercase;line-height:1.15;min-height:2.3em">The suggest gate</div>
+            <div style="position:relative;border:1px solid var(--ln2);background:#fff;padding:12px 13px" style-hover="--rv:1;z-index:6">
+              <div style="font-size:14.5px;font-weight:500">ELOA schema generation</div>
+              <div style="font-size:12px;color:#6E6B60;margin-top:2px">Structured ARE draft</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">ELOA Schema Generation. Mapped to Elder Living Open Architecture so legacy records ingest without dual-charting.</div>
+            </div>
+            <div class="blueprint" style="position:relative;background:#8A9A86;border-color:#5C6A58;padding:12px 13px" style-hover="--rv:1;z-index:6">
+              <i class="corner tl" style="color:#5C6A58"></i><i class="corner tr" style="color:#5C6A58"></i><i class="corner bl" style="color:#5C6A58"></i><i class="corner br" style="color:#5C6A58"></i>
+              <div style="font-size:14.5px;font-weight:600;color:#FBFAF6">Sign &amp; commit</div>
+              <div style="font-size:12px;color:#EDF1EA;margin-top:2px">Mandatory human gate</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">The "Sign &amp; Commit" Protocol. Driver: protection of the professional nursing licence. Ingress telemetry: Validation Latency.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;padding-left:18px;border-left:1px solid var(--ln)">
+            <div style="font-family:var(--font-heading);font-size:14px;color:#8A9A86;letter-spacing:.06em">05</div>
+            <div style="font-family:var(--font-heading);font-size:14.5px;letter-spacing:.09em;text-transform:uppercase;line-height:1.15;min-height:2.3em">Enterprise integration</div>
+            <div style="position:relative;border:1px solid var(--ln2);background:#E3E8DF;padding:10px 13px" style-hover="--rv:1;z-index:6">
+              <div style="font-size:14px;font-weight:500">Legacy EHR</div>
+              <div style="font-size:11.5px;color:#5C6A58">PointClickCare API</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">The signed ARE note pushes into the legacy database. Telemetry: Legacy EHR Sync response time.</div>
+            </div>
+            <div style="position:relative;border:1px solid var(--ln2);background:#E3E8DF;padding:10px 13px" style-hover="--rv:1;z-index:6">
+              <div style="font-size:14px;font-weight:500">Downstream vendors</div>
+              <div style="font-size:11.5px;color:#5C6A58">CareRx eMAR</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Ingests finalised ARE records to drive eMAR fulfilment, flagging anomalies against dispensing parameters.</div>
+            </div>
+            <div style="position:relative;border:1px solid var(--ln2);background:#E3E8DF;padding:10px 13px" style-hover="--rv:1;z-index:6">
+              <div style="font-size:14px;font-weight:500">Regulatory auditors</div>
+              <div style="font-size:11.5px;color:#5C6A58">RHRA dashboard</div>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Compliance sandboxing telemetry: documentation fidelity audited against ELOA schema rigidity.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:var(--grid-cols-6);height:20px;margin-top:6px">
+          <div></div><div></div><div></div>
+          <div style="justify-self:center"><svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M6 20V10" stroke="#74846F" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M6 9V1" stroke="#74846F" stroke-width="1.2"/><path d="M2.5 4.5 6 .5l3.5 4" stroke="#74846F" stroke-width="1.2" fill="none"/></svg></div>
+          <div style="justify-self:center"><svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M6 20V10" stroke="#74846F" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M6 9V1" stroke="#74846F" stroke-width="1.2"/><path d="M2.5 4.5 6 .5l3.5 4" stroke="#74846F" stroke-width="1.2" fill="none"/></svg></div>
+        </div>
+        <div style="border:1px dashed #74846F;padding:8px 14px;display:flex;align-items:center;gap:14px">
+          <span style="font-family:var(--font-heading);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#74846F">Lateral &amp; bottom-up vectors</span>
+          <span style="font-size:12.5px;color:#4A4A42">Algorithmic &amp; platform constraints (API limits) · Biological capacity (workforce tolerance)</span>
+          <span style="flex:1"></span>
+          <span style="font-size:11.5px;color:#6E6B60">act on phases 03–04</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:16px;border-top:1px solid var(--ln);padding-top:12px">
+        <span style="font-family:var(--font-heading);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#5C6A58">Fig. 1b</span>
+        <p style="margin:0;font-size:12.5px;line-height:1.5;color:#4A4A42;max-width:100ch">Conceptual flow mapping — lane pipeline. Blueprint §7. Exact terms, in order: Deterministic Gateway &amp; NER Tokenization · 4-Second Latency Circuit Breaker · 72-Hour Patient Signature Retrieval · Cloud LLM Metaprompt Processing · ELOA Schema Generation · "Sign &amp; Commit" Protocol.</p>
+      </div>
+    </div>
+
+    <div id="1c" style="flex:none;display:flex;flex-direction:column;gap:18px;width:1000px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.1em;background:#23241F;color:#FBFAF6;padding:4px 9px">1c</span>
+        <h3 style="margin:0;font-size:24px">The boundary</h3>
+        <span style="height:1px;flex:1;background:var(--ln)"></span>
+      </div>
+      <p style="margin:0;font-size:14px;line-height:1.55;color:#4A4A42;max-width:64ch">The same five phases, but drawn around the one fact that governs the architecture: what crosses the zero-knowledge line and what never does. Phases 02–04 sit inside the enclosure; the environment and the receiving systems sit outside it.</p>
+
+      <div class="blueprint" style="background:var(--paper);padding:32px 34px;display:flex;flex-direction:column;gap:0">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+        <div style="display:flex;align-items:baseline;gap:12px;padding-bottom:16px">
+          <span style="font-family:var(--font-heading);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#6E6B60">Outside the boundary</span>
+          <span style="height:1px;flex:1;background:var(--ln)"></span>
+          <span style="font-size:11.5px;color:#6E6B60">identifiers present</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div style="position:relative;border:1px dashed var(--ln2);padding:13px 15px" style-hover="--rv:1;z-index:6">
+            <div style="font-family:var(--font-heading);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#8A9A86">00 · environment</div>
+            <div style="font-size:15px;font-weight:500;margin-top:4px">Environmental chaos</div>
+            <div style="font-size:12.5px;color:#6E6B60">Unstructured clinical reality</div>
+            <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Bedside behavioural flashpoints — the only true ground state the system ever observes.</div>
+          </div>
+          <div style="position:relative;border:1px solid var(--ln2);background:#fff;padding:13px 15px" style-hover="--rv:1;z-index:6">
+            <div style="font-family:var(--font-heading);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#8A9A86">01 · ingestion</div>
+            <div style="font-size:15px;font-weight:500;margin-top:4px">Clinician dictation</div>
+            <div style="font-size:12.5px;color:#6E6B60">Raw voice · 35% charting burden</div>
+            <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Systemic constraint: burnout and limited bandwidth. Operational cost: the metabolic relational tax.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;padding:16px 0 0">
+          <svg width="16" height="30" viewBox="0 0 16 30" fill="none" style="margin-left:calc(50% + 10px);flex:none"><path d="M8 0v22" stroke="#23241F" stroke-width="1.2"/><path d="M4 18l4 5 4-5" stroke="#23241F" stroke-width="1.2" fill="none"/></svg>
+        </div>
+
+        <div style="border-top:1px solid #23241F;display:flex;align-items:center;gap:12px;padding:9px 0">
+          <span style="font-family:var(--font-heading);font-size:12px;letter-spacing:.15em;text-transform:uppercase">Zero-knowledge boundary</span>
+          <span style="font-size:12px;color:#4A4A42">nothing crosses carrying an identifier</span>
+          <span style="flex:1"></span>
+          <span style="font-size:11.5px;color:#6E6B60">Blueprint §1.I</span>
+        </div>
+
+        <div style="border:1px solid #23241F;border-top:none;padding:22px 20px;display:flex;flex-direction:column;gap:16px;background:#F2F4F0">
+
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start">
+            <div style="font-family:var(--font-heading);font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;padding-top:2px">02 · edge boundary</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div style="position:relative;border:1px solid var(--ln2);background:#fff;padding:12px 14px" style-hover="--rv:1;z-index:6">
+                <div style="font-size:14.5px;font-weight:500">NER tokenization gateway</div>
+                <div style="font-size:12px;color:#6E6B60;margin-top:2px">Deterministic PHI scrub</div>
+                <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Deterministic Gateway &amp; NER Tokenization. This element is the boundary: it is where 100% of identifiers are removed.</div>
+              </div>
+              <div style="position:relative;border:1px solid var(--clay);border-left-width:3px;background:#fff;padding:12px 14px" style-hover="--rv:1;z-index:6">
+                <div style="font-size:14.5px;font-weight:500;color:#8A4F38">4-second circuit breaker</div>
+                <div style="font-size:12px;color:#6E6B60;margin-top:2px">Fallback: local transcription</div>
+                <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">4-Second Latency Circuit Breaker. Bypasses RAG synthesis so point-of-care workflow never paralyses.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start">
+            <div style="font-family:var(--font-heading);font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;padding-top:2px">03 · RAG engine</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div style="position:relative;border:1px solid var(--ln2);background:#fff;padding:12px 14px" style-hover="--rv:1;z-index:6">
+                <div style="font-size:14.5px;font-weight:500">72-hour signature retrieval</div>
+                <div style="font-size:12px;color:#6E6B60;margin-top:2px">Local · stays inside</div>
+                <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">72-Hour Patient Signature Retrieval, executed against the local database only.</div>
+              </div>
+              <div style="position:relative;border:1px solid var(--ln2);background:#fff;padding:12px 14px" style-hover="--rv:1;z-index:6">
+                <div style="font-size:14.5px;font-weight:500">Metaprompt processing</div>
+                <div style="font-size:12px;color:#6E6B60;margin-top:2px">Cloud LLM · tokens only</div>
+                <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Cloud LLM Metaprompt Processing. The payload leaves the premises already anonymised, so the boundary holds.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start">
+            <div style="font-family:var(--font-heading);font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;padding-top:2px">04 · suggest gate</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div style="position:relative;border:1px solid var(--ln2);background:#fff;padding:12px 14px" style-hover="--rv:1;z-index:6">
+                <div style="font-size:14.5px;font-weight:500">ELOA schema generation</div>
+                <div style="font-size:12px;color:#6E6B60;margin-top:2px">Structured ARE draft</div>
+                <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">ELOA Schema Generation. Re-identification happens locally, after synthesis, inside the boundary.</div>
+              </div>
+              <div class="blueprint" style="position:relative;background:#8A9A86;border-color:#5C6A58;padding:12px 14px" style-hover="--rv:1;z-index:6">
+                <i class="corner tl" style="color:#5C6A58"></i><i class="corner tr" style="color:#5C6A58"></i><i class="corner bl" style="color:#5C6A58"></i><i class="corner br" style="color:#5C6A58"></i>
+                <div style="font-size:14.5px;font-weight:600;color:#FBFAF6">Sign &amp; commit</div>
+                <div style="font-size:12px;color:#EDF1EA;margin-top:2px">Mandatory human gate</div>
+                <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">The "Sign &amp; Commit" Protocol. No record leaves the boundary unsigned. Ingress telemetry: Validation Latency.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--ln);padding-top:14px">
+            <span style="font-family:var(--font-heading);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#74846F">Pressure vectors on the enclosure</span>
+            <span style="font-size:12px;color:#4A4A42">Top-down: regulatory (RHRA, privacy law) · Lateral: algorithmic &amp; platform (API limits) · Bottom-up: biological capacity (workforce tolerance)</span>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;padding:0">
+          <svg width="16" height="30" viewBox="0 0 16 30" fill="none" style="margin-left:calc(50% + 10px);flex:none"><path d="M8 0v22" stroke="#23241F" stroke-width="1.2"/><path d="M4 18l4 5 4-5" stroke="#23241F" stroke-width="1.2" fill="none"/></svg>
+        </div>
+
+        <div style="border-bottom:1px solid #23241F;display:flex;align-items:center;gap:12px;padding:0 0 9px">
+          <span style="font-family:var(--font-heading);font-size:12px;letter-spacing:.15em;text-transform:uppercase">Egress</span>
+          <span style="font-size:12px;color:#4A4A42">signed ARE note, ELOA-mapped</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:var(--grid-cols-3);gap:16px;padding-top:18px">
+          <div style="position:relative;border:1px solid var(--ln2);background:#E3E8DF;padding:12px 14px" style-hover="--rv:1;z-index:6">
+            <div style="font-family:var(--font-heading);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#5C6A58">05 · terminal</div>
+            <div style="font-size:14.5px;font-weight:500;margin-top:4px">Legacy EHR</div>
+            <div style="font-size:12px;color:#5C6A58">PointClickCare API</div>
+            <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Telemetry: Legacy EHR Sync response time. The middleware writes once — no dual-charting.</div>
+          </div>
+          <div style="position:relative;border:1px solid var(--ln2);background:#E3E8DF;padding:12px 14px" style-hover="--rv:1;z-index:6">
+            <div style="font-family:var(--font-heading);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#5C6A58">05 · terminal</div>
+            <div style="font-size:14.5px;font-weight:500;margin-top:4px">Downstream vendors</div>
+            <div style="font-size:12px;color:#5C6A58">CareRx pharmacy eMAR</div>
+            <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Ingests finalised ARE records to drive eMAR fulfilment, flagging conflicts with dispensing parameters.</div>
+          </div>
+          <div style="position:relative;border:1px solid var(--ln2);background:#E3E8DF;padding:12px 14px" style-hover="--rv:1;z-index:6">
+            <div style="font-family:var(--font-heading);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#5C6A58">05 · terminal</div>
+            <div style="font-size:14.5px;font-weight:500;margin-top:4px">Regulatory auditors</div>
+            <div style="font-size:12px;color:#5C6A58">RHRA dashboard</div>
+            <div style="position:absolute;left:0;right:0;top:calc(100% + 9px);background:#23241F;color:#F4F1EA;padding:9px 11px;font-size:12.5px;line-height:1.45;opacity:var(--rv,0);transition:opacity .18s;pointer-events:none;z-index:9">Compliance sandboxing telemetry: documentation fidelity audited against ELOA schema rigidity.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:16px;border-top:1px solid var(--ln);padding-top:12px">
+        <span style="font-family:var(--font-heading);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#5C6A58">Fig. 1c</span>
+        <p style="margin:0;font-size:12.5px;line-height:1.5;color:#4A4A42;max-width:92ch">Conceptual flow mapping — boundary enclosure. Blueprint §7 with §1.I. Exact terms, in order: Deterministic Gateway &amp; NER Tokenization · 4-Second Latency Circuit Breaker · 72-Hour Patient Signature Retrieval · Cloud LLM Metaprompt Processing · ELOA Schema Generation · "Sign &amp; Commit" Protocol.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:26px;align-items:flex-start;border-top:1px solid var(--ln);padding-top:20px;max-width:1180px">
+    <span style="font-family:var(--font-heading);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:#5C6A58">Next</span>
+    <p style="margin:0;font-size:13.5px;line-height:1.6;color:#4A4A42;max-width:88ch">Tell me <a href="#1a">1a</a>, <a href="#1b">1b</a> or <a href="#1c">1c</a> and I will build the rest on that structure: the MDP state machine with its state space and value function (§2), the tripartite telemetry cross-check (§2–3), the four-quadrant stakeholder matrix (§4), the zero-knowledge data path (§1.I, §6), the BIZ metric ownership map (§3) and the multi-audience alignment matrix (§8).</p>
+  </div>
+</section>
+
+</x-dc>
+</body>
+</html>
